@@ -346,7 +346,7 @@ figcaption {
     &.open .toc-toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
     #toc-list {
-      display: none;
+      
       position: absolute;
       left: 0;
       bottom: calc(var(--iconbox_size) + var(--header_border_distance));
@@ -360,9 +360,29 @@ figcaption {
 
       outline: 2px dashed var(--primary);
       outline-offset: 2px;
+
+      visibility: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(.75rem) scale(.96);
+      transform-origin: bottom left;      
+      transition:
+        opacity .2s ease,
+        transform .2s ease,
+        visibility 0s linear .2s;
+
     }
 
-    &.open #toc-list { display: block; }
+    &.open #toc-list { 
+      visibility: visible;
+      pointer-events: auto;
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity .2s ease,
+        transform .2s ease,
+        visibility 0s; 
+    }
   }
 }
 
