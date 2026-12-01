@@ -5,8 +5,8 @@ stack: [UE5, Godot, Hytale]
 summary: Collection of snippets from game jams I have participated in.
 layout: portfoliopage
 icon: /assets/projectstuff/GameJams/Icon_Jammy.png
+toc: false
 
-banner: /assets/projectstuff/GameJams/Icon_Jammy.png
 platform: Itch & Hytale
 role: Various
 languages: C++, Blueprints, Java, GDScript
