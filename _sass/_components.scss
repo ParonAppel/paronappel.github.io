@@ -159,10 +159,6 @@ figure img {
     }
 }
 
-.frame {
-  border: var(--border_size) dashed color-mix(in srgb, var(--primary) 60%, transparent);
-}
-
 figcaption {
   color: color-mix(in srgb, var(--primary) 60%, transparent);
 }
@@ -321,7 +317,7 @@ figcaption {
       gap: 5px;
       height: var(--iconbox_size);
       width: var(--iconbox_size);;
-      padding: 0 .8rem;
+      padding: 0 8px;
       cursor: pointer;
       background: var(--primary);
       border: var(--border_size) dashed var(--background);

@@ -51,7 +51,7 @@ My UI manager subsystem contains my favourite lines of code however:
 ## The Enhanced Input K2 nodes
 
 <figure class="float-right twentyWidth" >
-     <img class="frame" preload="metadata" src="/assets/projectstuff/UncommonUI/UIInputNode.png">
+     <img preload="metadata" src="/assets/projectstuff/UncommonUI/UIInputNode.png">
     <figcaption> UI Input Action Node</figcaption>
 </figure>
 

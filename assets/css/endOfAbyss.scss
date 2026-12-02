@@ -113,6 +113,15 @@ figcaption {
   text-shadow: 0 0 6px color-mix(in srgb, var(--primary) 60%, transparent);
 }
 
+
+figure img{
+    border: none;
+}
+
+figure video{
+    border: none;
+}
+
 hr {
   margin: 2rem 0;
   border: 0;

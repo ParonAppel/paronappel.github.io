@@ -66,6 +66,14 @@ a {
 
 }
 
+figure img{
+    border: 2px solid color-mix(in srgb, var(--primary) 60%, transparent);
+}
+
+figure video{
+    border: 2px solid color-mix(in srgb, var(--primary) 60%, transparent);
+}
+
 footer {
     color: var(--primary);
     border-top: var(--border_size) dashed var(--primary);
