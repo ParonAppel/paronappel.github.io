@@ -11,7 +11,7 @@ toc: true
 video: https://www.youtube.com/watch?v=mTue29WoYHc
 platform: PC, PS5 & Xbox Series X|S
 role: Programming & UI
-engine: Unreal Engine 5.3 - 5.8
+engine: Unreal Engine 5.3 - 5.7
 languages: C++, Blueprints
 duration: From nov 2023 to current
 link: https://store.playstation.com/sv-se/product/HP1597-PPSA25717_00-ENDOFABYSS000000
@@ -34,10 +34,10 @@ My responsiblities during the project has mainly been implementing the UI and wo
 
 <br/>
 
-# The Map
+<!-- # The Map
 <br/>
 
----
+--- -->
 
 # UI Materials
 
@@ -392,19 +392,173 @@ void SSCMultipleInputDisplay::Construct(const FArguments& InArgs)
 
 ## Controller hint text decorator
 
-The last thing the SSCInputDisplay slate widget is used for is the in-text button prompts.
+<figure class="float-right">
+    <a href="/assets/projectstuff/EndOfAbyss/InlineActionHint.png" target="_blank" rel="noopener noreferrer">
+        <img class="bracket" preload="metadata" src="/assets/projectstuff/EndOfAbyss/InlineActionHint.png">
+    </a>
+  <figcaption> Inline Action Hints </figcaption>
+</figure>
+
+The last thing the SSCInputDisplay slate widget is used for is the in-text button prompts. In a rich text block it looks for a button tag ex. **\<button id="IA_Player_Shoot">.** It also supports the multiple Input Actions by seperating the names with a comma.
+
+<details markdown="1">
+<summary> FSCRichInlineButton Create Decorator Widget code </summary>
+
+```cpp
+
+TSharedPtr<SWidget> FSCRichInlineButton::CreateDecoratorWidget(const FTextRunInfo& RunInfo, const FTextBlockStyle& TextStyle) const
+{
+	const bool bWarnIfMissing = true;
+
+	//Check if multiple input actions
+	FString runInfoString = RunInfo.MetaData[TEXT("id")];
+	const FName TagID = *runInfoString;
+
+	TArray<FString> TagIDStrings;
+	TArray<FName> TagIDs;
+
+	if(runInfoString.Contains(",")) 
+	{
+		runInfoString.ParseIntoArray(TagIDStrings, TEXT(","), true);
+		for(FString string : TagIDStrings) 
+		{
+			TagIDs.Add(*string);
+		}
+	}
+
+	TSharedPtr<SWidget> widgetPtr;
+	if(TagIDs.Num() <= 1)
+	{
+		widgetPtr = CreateSimpleWidget(TagID, RunInfo, TextStyle, bWarnIfMissing);
+	}
+	else 
+	{
+		widgetPtr = CreateComplexWidget(TagIDs, RunInfo, TextStyle, bWarnIfMissing); 
+	}
+
+	if(widgetPtr && !Owner->IsDesignTime()) 
+	{
+		USCUIManager* uiManager = USCGlobals::GetSCUIManager(Owner);
+		if (uiManager)
+		{
+			uiManager->OnUpdateInputDevice.AddUniqueDynamic(Decorator, &USCRichTextBlockButtonDecorator::OnUpdatedInputDevice);
+		}
+
+	}
+
+	return widgetPtr;
+}
+
+```
+</details>
 
 ---
 
 <br/>
 
 
-# Custom UI navigation system
+<!-- # Custom UI navigation system
 ---
 
-<br/>
+<br/> -->
 
 # Tools
+
+## Editor time charcter preview
+
+<figure class="float-right">
+    <a href="/assets/projectstuff/EndOfAbyss/PreviewCharDemo2-web.mp4" target="_blank" rel="noopener noreferrer">
+        <video class="bracket" muted loop playsinline autoplay preload="metadata">
+ 		 <source src="/assets/projectstuff/EndOfAbyss/PreviewCharDemo2-web.mp4" type="video/mp4">
+	</video>
+    </a>
+  <figcaption> Character preview in action </figcaption>
+</figure>
+
+A tool requested by our level designer to help with making level block outs. When holding down X a preview of our player character shows where the mouse is in the editor viewport. Helps with getting a sense of scale in the world.
+
+<br class="clear"><br/>
+
+Registers the key press by using a IInputProcessor
+
+```cpp
+bool FSCEditorInputPreProcessor::HandleKeyDownEvent(FSlateApplication& SlateApp, const FKeyEvent& InKeyEvent)
+{
+	if (InKeyEvent.GetKey() == EKeys::X && !InKeyEvent.GetModifierKeys().AnyModifiersDown())
+	{
+		OnXDown.Broadcast();
+		return true;
+	}
+	return false;
+}
+
+```
+
+<details markdown="1">
+<summary> Display Preview Actor code </summary>
+
+```cpp
+
+void USCEdEngine::DisplayPlayerPreview()
+{
+	FViewport* viewport = GEditor->GetActiveViewport();
+	if (!viewport || !GEditor->GetEditorWorldContext().World())
+	{
+		return;
+	}
+
+	// If the viewport doesn't have focus or we are playing the preview actor shouldn't be
+	if (!viewport->HasFocus() || GUnrealEd->PlayWorld != nullptr)
+	{
+		return;
+	}
+
+	// Make a preview Actor
+	if (!PreviewActor) 
+	{
+		const USCProjectSettings* projectSettings = GetDefault<USCProjectSettings>();
+
+		if (projectSettings->PreviewActorClass.GetLongPackageName().IsEmpty())
+		{
+			UE_LOG(SCLogEditor, Warning, TEXT("Failed to load PreviewActor class"));
+			return;
+		}
+
+		// Fetch actor bp from editor config
+		FString ActorClassPath = projectSettings->PreviewActorClass.GetLongPackageName();
+		UBlueprint* blueprintActor = Cast<UBlueprint>(StaticLoadObject(UBlueprint::StaticClass(), nullptr, *ActorClassPath));
+
+		if (!blueprintActor || !blueprintActor->GeneratedClass->IsChildOf(AActor::StaticClass())) 
+		{
+			UE_LOG(SCLogEditor, Warning, TEXT("Failed to load PreviewActor"));
+			return;
+		}
+
+		FHitResult hit;
+		SCEdUtils::ScreenToWorldLineTrace(viewport, 15000, hit);
+		FActorSpawnParameters spawnParams;
+		spawnParams.ObjectFlags = RF_Transient | RF_DuplicateTransient;
+		PreviewActor = GEditor->GetEditorWorldContext().World()->SpawnActor<AActor>(blueprintActor->GeneratedClass, spawnParams);
+	}
+
+	// Move actor to mouse/world location
+	FHitResult hit;
+	if (PreviewActor && SCEdUtils::ScreenToWorldLineTrace(viewport, 15000, hit))
+	{
+		PreviewActor->SetActorLocation(hit.Location);
+	}
+	else 
+	{
+		UE_LOG(SCLogEditor, Warning, TEXT("Failed to load PreviewActor"));
+	}
+}
+```
+</details>
+
+<br/>
+
+## Surface Snapping
+
 ---
 
 <br/>
@@ -414,9 +568,9 @@ The last thing the SSCInputDisplay slate widget is used for is the in-text butto
 
 <br/>
 
-# Suit Mods
+<!-- # Suit Mods
 ---
-<br/>
+<br/> -->
 
 
 

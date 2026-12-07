@@ -49,15 +49,56 @@
   document.addEventListener('click', e => { if (!nav.contains(e.target)) setOpen(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
 
-  // Highlight the section you're reading
+    // Highlight the section you're reading
   const links = new Map([...list.querySelectorAll('a')].map(a => [a.getAttribute('href').slice(1), a]));
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        links.forEach(a => a.classList.remove('active'));
-        links.get(entry.target.id)?.classList.add('active');
-      }
-    });
-  }, { rootMargin: '-15% 0px -75% 0px' });
-  headings.forEach(h => observer.observe(h));
+
+  // Must be a bit larger than the headings' scroll-margin-top (1.5rem = 24px),
+  // so a heading you just jumped to counts as "reached"
+  const OFFSET = 48;
+
+  let locked = false;      // true while a link-click scroll is in progress
+  let lockTimer;
+
+  const setActive = id => {
+    links.forEach(a => a.classList.remove('active'));
+    links.get(id)?.classList.add('active');
+  };
+
+  const update = () => {
+    let current = headings[0];
+    for (const h of headings) {
+      if (h.getBoundingClientRect().top <= OFFSET) current = h;
+      else break;
+    }
+    // At the very bottom, the last heading may never reach the top, so force it
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      current = headings[headings.length - 1];
+    }
+    setActive(current.id);
+  };
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (locked) {
+      // Still scrolling from a click: unlock once the scrolling has stopped
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(() => { locked = false; }, 150);
+      return;
+    }
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { update(); ticking = false; });
+  }, { passive: true });
+
+  // Clicking a link: highlight it immediately and ignore the scroll-spy until the smooth scroll settles
+  list.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    setActive(a.getAttribute('href').slice(1));
+    locked = true;
+    clearTimeout(lockTimer);
+    lockTimer = setTimeout(() => { locked = false; }, 150);
+  });
+
+  update();
 })();
