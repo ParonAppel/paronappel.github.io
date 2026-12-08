@@ -557,7 +557,130 @@ void USCEdEngine::DisplayPlayerPreview()
 
 <br/>
 
-## Surface Snapping
+## Map Generation short cut
+
+<figure class="float-right">
+    <a href="/assets/projectstuff/EndOfAbyss/MapgenShortcut-web.mp4" target="_blank" rel="noopener noreferrer">
+        <video class="bracket" muted loop playsinline autoplay preload="metadata">
+ 		 <source src="/assets/projectstuff/EndOfAbyss/MapgenShortcut-web.mp4" type="video/mp4">
+	</video>
+    </a>
+  <figcaption> Mapgen short cut demo </figcaption>
+</figure>
+
+This one I made to ease my own workflow for map generation. We have meshes for our mapgen that are simplified versions of the flooring/rooms. These mapgen meshes are usually made up of other smaller meshes, but it is easier to work with if they are unified into one static mesh. Unreal already has a tool for merging static meshes, but merging them, putting them in the right folder and naming them something sensible takes a few seconds. Having to do it over 800 times makes this time stack up.
+
+So I merged everything into the quick shortcut **Alt + Shift + C**. It merges the meshes and then names the mesh after the sublevel and puts it into a folder named after the PLVL.
+
+<details markdown="1">
+<summary> The Convert Selection code </summary>
+
+```cpp
+
+void SCEdUtils::ConvertSelectionToStaticMesh()
+{
+	TArray<AActor*> selectedActors = SCEdUtils::GetSelectedActors();
+	TArray<UMeshComponent*> MeshComponents;
+	for (AActor* Actor : selectedActors)
+	{
+		// add all components from this actor
+		TInlineComponentArray<UMeshComponent*> ActorComponents(Actor);
+		for (UMeshComponent* ActorComponent : ActorComponents)
+		{
+			if (ActorComponent->IsA(USkinnedMeshComponent::StaticClass()) || ActorComponent->IsA(UStaticMeshComponent::StaticClass()))
+			{
+				MeshComponents.AddUnique(ActorComponent);
+			}
+		}
+
+		// add all attached actors
+		TArray<AActor*> AttachedActors;
+		Actor->GetAttachedActors(AttachedActors);
+		for (AActor* AttachedActor : AttachedActors)
+		{
+			TInlineComponentArray<UMeshComponent*> AttachedActorComponents(AttachedActor);
+			for (UMeshComponent* AttachedActorComponent : AttachedActorComponents)
+			{
+				if (AttachedActorComponent->IsA(USkinnedMeshComponent::StaticClass()) || AttachedActorComponent->IsA(UStaticMeshComponent::StaticClass()))
+				{
+					MeshComponents.AddUnique(AttachedActorComponent);
+				}
+			}
+		}
+	}
+
+	auto GetActorRootTransform = [](AActor* InActor)
+		{
+			FTransform RootTransform(FTransform::Identity);
+			if (ACharacter* Character = Cast<ACharacter>(InActor))
+			{
+				RootTransform = Character->GetTransform();
+				RootTransform.SetLocation(RootTransform.GetLocation() - FVector(0.0f, 0.0f, Character->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()));
+			}
+			else
+			{
+				// otherwise just use the actor's origin
+				RootTransform = InActor->GetTransform();
+			}
+
+			return RootTransform;
+		};
+
+	// now pick a root transform
+	FTransform RootTransform(FTransform::Identity);
+	if (selectedActors.Num() == 1)
+	{
+		RootTransform = GetActorRootTransform(selectedActors[0]);
+	}
+	else
+	{
+		// multiple actors use the average of their origins, with Z being the min of all origins. Rotation is identity for simplicity
+		FVector Location(FVector::ZeroVector);
+		double MinZ = DBL_MAX;
+		for (AActor* Actor : selectedActors)
+		{
+			FTransform ActorTransform(GetActorRootTransform(Actor));
+			Location += ActorTransform.GetLocation();
+			MinZ = FMath::Min(ActorTransform.GetLocation().Z, MinZ);
+		}
+		Location /= (float)selectedActors.Num();
+		Location.Z = MinZ;
+
+		RootTransform.SetLocation(Location);
+	}
+
+	// Get sublevel actor is in
+	FString LevelName = selectedActors[0]->GetLevel()->GetOuter()->GetName();
+	FString LVLString, LevelNameString;
+	LevelName.Split("_", &LVLString, &LevelNameString);
+
+	// Get PLVL to get mapgen subfolder
+	FString FolderLevelName = selectedActors[0]->GetWorld()->GetName();
+	FString FolderLVLString, FolderNameString;
+	FolderLevelName.Split("_", &FolderLVLString, &FolderNameString);
+
+	IMeshUtilities& MeshUtilities = FModuleManager::Get().LoadModuleChecked<IMeshUtilities>("MeshUtilities");
+
+	// Get asset path and object name
+	FString Path = AssetPathGeneration(LevelNameString, FolderNameString);
+
+	// If Path is empty the save dialogue has been cancelled and the mesh conversion should be cancelled
+	if(Path.IsEmpty()) 
+	{
+		return;
+	}
+
+	UStaticMesh* StaticMesh = MeshUtilities.ConvertMeshesToStaticMesh(MeshComponents, RootTransform, Path);
+
+	// Also notify the content browser that the new assets exists
+	if (StaticMesh != nullptr)
+	{
+		FContentBrowserModule& ContentBrowserModule = FModuleManager::Get().LoadModuleChecked<FContentBrowserModule>("ContentBrowser");
+		ContentBrowserModule.Get().SyncBrowserToAssets(TArray<UObject*>({ StaticMesh }), true);
+	}
+}
+```
+</details>
 
 ---
 
