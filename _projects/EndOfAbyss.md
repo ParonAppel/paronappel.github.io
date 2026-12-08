@@ -7,6 +7,7 @@ layout: portfoliopage
 icon: /assets/projectstuff/EndOfAbyss/Icon_EndOfAbyss.png
 stylesheet: /assets/css/endOfAbyss.css
 toc: true
+order: 1
 
 video: https://www.youtube.com/watch?v=mTue29WoYHc
 platform: PC, PS5 & Xbox Series X|S

@@ -5,6 +5,7 @@ stack: [UE5, C++, UMG, Slate]
 summary: Custom UI plugin for using Enhanced Input with widgets.
 layout: portfoliopage
 icon: /assets/projectstuff/UncommonUI/Icon_UncommonUI.png
+order: 2
 
 languages: C++, Blueprints
 role: Solo developer

@@ -6,6 +6,7 @@ summary: A custom node graph for creating dialogues in Unreal Engine 5.
 layout: portfoliopage
 icon: /assets/projectstuff/DialoguePlugin/Icon_Dialogue.png
 toc: true
+order: 3
 
 role: Solo dev
 engine: Unreal Engine 5.3 - 5.6

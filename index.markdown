@@ -7,7 +7,8 @@ A collection of personal and professional projects
 
 {::nomarkdown}
 <div class="card-grid">
-  {% for project in site.projects %}
+  {% assign sorted_projects = site.projects | sort: "order", "last" %}  
+  {% for project in sorted_projects %}
     <a class="card" href="{{ project.url | relative_url }}">
       {% if project.icon %}
       <img src="{{ project.icon | relative_url }}" alt="">
