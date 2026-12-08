@@ -73,6 +73,8 @@ layout: default
   <nav id="page-toc" aria-label="Contents"></nav>
 {% endunless %}
 
+  <script src="{{ '/assets/javascript/carousel.js' | relative_url }}" defer></script>
+
   <div class="project-content">
     <canvas class="staticFX" aria-hidden="true" data-texture="{{ '/assets/textures/globalNoise.png' | relative_url }}"></canvas>
     {{ content }}

@@ -27,7 +27,7 @@ link_text: To Store Page
 
 I joined the project as an intern in November 2023 when the game was still in pre-alpha. During my time at the company, both as intern and employee, I have gotten to work with an incredible small team all the way to release and beyond.
 
-My responsiblities during the project has mainly been implementing the UI and working on systems that the UI depends upon, such as the scanning/map icon system. But as one of the 2-3 programmers we have been on this project I have also had to work on quite a few different things. So bear with me and the heap of text when I go through some of the highligts of 3+ years of work.
+My responsibilities during the project has mainly been implementing the UI and working on systems that the UI depends upon, such as the scanning/map icon system. But as one of the 2-3 programmers we have been on this project I have also had to work on quite a few different things. So bear with me and the heap of text when I go through some of the highlights of 3+ years of work.
 
 **Continue to read below for a deeper dive!**
 
@@ -35,10 +35,47 @@ My responsiblities during the project has mainly been implementing the UI and wo
 
 <br/>
 
-<!-- # The Map
-<br/>
+# Widget Carousel
 
---- -->
+<div class="carousel">
+<div class="carousel-track">
+
+<figure class="slide">
+<button type="button" class="slide-open" data-caption="The pager material, with the scanline band driven by a scalar parameter.">
+<img src="{{ '/assets/projectstuff/EndOfAbyss/GlobalMap.png' | relative_url }}" alt="Pager material in the editor">
+</button>
+</figure>
+
+<figure class="slide">
+<button type="button" class="slide-open" data-video="{{ '/assets/projectstuff/EndOfAbyss/CRT-web.mp4' | relative_url }}" data-caption="CRT effect running in the map menu.">
+<video src="{{ '/assets/projectstuff/EndOfAbyss/CRT-web.mp4' | relative_url }}#t=0.1" muted playsinline preload="metadata"></video>
+</button>
+</figure>
+
+<figure class="slide">
+<button type="button" class="slide-open" data-caption="The pager material, with the scanline band driven by a scalar parameter.">
+<img src="{{ '/assets/projectstuff/EndOfAbyss/Logbook.png' | relative_url }}" alt="Pager material in the editor">
+</button>
+</figure>
+
+<figure class="slide">
+<button type="button" class="slide-open" data-caption="The pager material, with the scanline band driven by a scalar parameter.">
+<img src="{{ '/assets/projectstuff/EndOfAbyss/OptionsMenu.png' | relative_url }}" alt="Pager material in the editor">
+</button>
+</figure>
+
+
+<!-- <figure class="slide">
+<button type="button" class="slide-open" data-youtube="VIDEO_ID" data-caption="Reveal trailer.">
+<img src="{{ '/assets/projects/trailer-thumb.png' | relative_url }}" alt="Reveal trailer">
+</button>
+</figure> -->
+
+</div>
+</div>
+
+---
+<br/>
 
 # UI Materials
 
@@ -465,7 +502,7 @@ TSharedPtr<SWidget> FSCRichInlineButton::CreateDecoratorWidget(const FTextRunInf
 
 # Tools
 
-## Editor time charcter preview
+## Editor time character preview
 
 <figure class="float-right">
     <a href="/assets/projectstuff/EndOfAbyss/PreviewCharDemo2-web.mp4" target="_blank" rel="noopener noreferrer">
@@ -566,7 +603,7 @@ void USCEdEngine::DisplayPlayerPreview()
  		 <source src="/assets/projectstuff/EndOfAbyss/MapgenShortcut-web.mp4" type="video/mp4">
 	</video>
     </a>
-  <figcaption> Mapgen short cut demo </figcaption>
+  <figcaption> Map generation short cut demo </figcaption>
 </figure>
 
 This one I made to ease my own workflow for map generation. We have meshes for our mapgen that are simplified versions of the flooring/rooms. These mapgen meshes are usually made up of other smaller meshes, but it is easier to work with if they are unified into one static mesh. Unreal already has a tool for merging static meshes, but merging them, putting them in the right folder and naming them something sensible takes a few seconds. Having to do it over 800 times makes this time stack up.
