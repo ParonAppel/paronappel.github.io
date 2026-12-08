@@ -394,24 +394,46 @@ h2, h3 { scroll-margin-top: 1.5rem; }
 }
 
 .carousel {
+  --slide: 56%;                 // width of the centre slide, relative to the carousel
+  --gap: 1rem;
+
   position: relative;
   margin: 2rem 0;
   clear: both;
 
+  @media (max-width: 700px) { --slide: 80%; }
+
   .carousel-track {
+    position: relative;         // so slide.offsetLeft is measured from the track
     display: flex;
-    gap: 1rem;
+    gap: var(--gap);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
+    padding: 1rem 0;            // room for the hover lift and the scale effect
     &::-webkit-scrollbar { display: none; }
-  }
 
+    // Spacers so the first and last slide can reach the middle
+    &::before, &::after {
+      content: "";
+      flex: 0 0 calc((100% - var(--slide)) / 2 - var(--gap));
+    }
+
+    // Fade out the outer edges
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%);
+  }
+ 
   .slide {
-    flex: 0 0 calc((100% - 2rem) / 3);          // three visible at once
+    flex: 0 0 var(--slide);
     margin: 0;
-    scroll-snap-align: start;
-    @media (max-width: 700px) { flex-basis: 85%; }
+    scroll-snap-align: center;
+    scroll-snap-stop: always;   // a swipe can't skip over slides
+    transform: scale(.82);
+    opacity: .5;
+    transition: transform .3s ease, opacity .3s ease;
+
+    &.is-active { transform: none; opacity: 1; }
   }
 
   .slide-open {
@@ -424,16 +446,12 @@ h2, h3 { scroll-margin-top: 1.5rem; }
     cursor: pointer;
     background: var(--background);
     border: var(--border_size) dashed var(--primary);
-    transition: border-color .15s, transform .15s;
+    transition: border-color .15s;
 
     img, video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-    &:hover, &:focus-visible {
-      border-color: var(--accent, var(--secondary));
-      transform: translateY(-2px);
-    }
+    &:hover, &:focus-visible { border-color: var(--accent, var(--secondary)); }
 
-    // small play badge on video slides
     &.is-video::after {
       content: "▶";
       position: absolute;
@@ -448,6 +466,7 @@ h2, h3 { scroll-margin-top: 1.5rem; }
   .carousel-nav {
     position: absolute;
     top: 50%;
+    z-index: 2;
     transform: translateY(-50%);
     width: 2.5rem;
     height: 2.5rem;
@@ -457,11 +476,10 @@ h2, h3 { scroll-margin-top: 1.5rem; }
     color: var(--background);
     background: var(--primary);
     border: 0;
-    &.prev { left: -.75rem; }
-    &.next { right: -.75rem; }
+    &.prev { left: .25rem; }
+    &.next { right: .25rem; }
   }
 }
-
 .carousel-dialog {
   width: min(92vw, 1100px);
   max-height: 92vh;

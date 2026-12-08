@@ -35,7 +35,9 @@ My responsibilities during the project has mainly been implementing the UI and w
 
 <br/>
 
-# Widget Carousel
+# UI Carousel
+
+A Selection of the UI I have worked on. **Click on a slide to see in full.**
 
 <div class="carousel">
 <div class="carousel-track">
@@ -64,6 +66,18 @@ My responsibilities during the project has mainly been implementing the UI and w
 </button>
 </figure>
 
+<figure class="slide">
+<button type="button" class="slide-open" data-caption="The pager material, with the scanline band driven by a scalar parameter.">
+<img src="{{ '/assets/projectstuff/EndOfAbyss/BandOutput.png' | relative_url }}" alt="Pager material in the editor">
+</button>
+</figure>
+
+<figure class="slide">
+<button type="button" class="slide-open" data-caption="The pager material, with the scanline band driven by a scalar parameter.">
+<img src="{{ '/assets/projectstuff/EndOfAbyss/EndOfAbyssLogo.png' | relative_url }}" alt="Pager material in the editor">
+</button>
+</figure>
+
 
 <!-- <figure class="slide">
 <button type="button" class="slide-open" data-youtube="VIDEO_ID" data-caption="Reveal trailer.">
@@ -73,6 +87,7 @@ My responsibilities during the project has mainly been implementing the UI and w
 
 </div>
 </div>
+
 
 ---
 <br/>
