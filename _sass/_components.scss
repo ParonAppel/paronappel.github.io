@@ -395,7 +395,7 @@ h2, h3 { scroll-margin-top: 1.5rem; }
 
 .carousel {
   --slide: 56%;                 // width of the centre slide, relative to the carousel
-  --gap: 1rem;
+  --gap: 0rem;
 
   position: relative;
   margin: 2rem 0;
@@ -410,7 +410,7 @@ h2, h3 { scroll-margin-top: 1.5rem; }
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
-    padding: 1rem 0;            // room for the hover lift and the scale effect
+    padding: 1rem 0;        
     &::-webkit-scrollbar { display: none; }
 
     // Spacers so the first and last slide can reach the middle
@@ -428,11 +428,13 @@ h2, h3 { scroll-margin-top: 1.5rem; }
     flex: 0 0 var(--slide);
     margin: 0;
     scroll-snap-align: center;
-    scroll-snap-stop: always;   // a swipe can't skip over slides
+    scroll-snap-stop: always;  
     transform: scale(.82);
     opacity: .5;
-    transition: transform .3s ease, opacity .3s ease;
+    // transition: transform .3s ease, opacity .3s ease;
+    transition: transform .4s cubic-bezier(.34, 1.8, .64, 1), opacity .3s ease;
 
+    //transform .4s cubic-bezier(.34, 1.8, .64, 1)
     &.is-active { transform: none; opacity: 1; }
   }
 
@@ -467,21 +469,46 @@ h2, h3 { scroll-margin-top: 1.5rem; }
     position: absolute;
     top: 50%;
     z-index: 2;
+
+    --size: calc(var(--iconbox_size)*1.5);
     transform: translateY(-50%);
-    width: 2.5rem;
-    height: 2.5rem;
-    font-size: 1.4rem;
+    width: var(--size);
+    height: var(--size);
+    font-size:var(--size);
     line-height: 1;
     cursor: pointer;
-    color: var(--background);
-    background: var(--primary);
+    color: var(--primary);
+    background: transparent;
     border: 0;
-    &.prev { left: .25rem; }
-    &.next { right: .25rem; }
+
+    transition: color .15s font-size .25s;
+
+    &:hover { color: var(--secondary); }
+
+    --anim-jump: 0px;
+
+    &.prev { left: .25rem; --anim-jump: -1rem;}
+    &.next { right: .25rem; --anim-jump: 1rem;}
+    
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform .4s cubic-bezier(.34, 1.8, .64, 1);   // springy return with overshoot
+
+      &:active {
+        transform: translateY(-50%) translateX(var(--anim-jump));
+        transition-duration: .1s;                                  // quick snap outward
+      }
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -16px;
+    }
+
   }
 }
 .carousel-dialog {
-  width: min(92vw, 1100px);
+  width: min(92vw, 1200px);
   max-height: 92vh;
   padding: 0;
   color: var(--primary);
@@ -495,6 +522,7 @@ h2, h3 { scroll-margin-top: 1.5rem; }
   .cd-media {
     img, video { display: block; max-width: 100%; max-height: 68vh; margin: 0 auto; }
     iframe { display: block; width: 100%; aspect-ratio: 16 / 9; }
+    border: var(--border_size) dashed var(--primary);
   }
 
   .cd-caption { margin: 1rem 0 0; &:empty { display: none; } }

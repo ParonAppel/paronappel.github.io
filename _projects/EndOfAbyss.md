@@ -42,46 +42,81 @@ A Selection of the UI I have worked on. **Click on a slide to see in full.**
 <div class="carousel">
 <div class="carousel-track">
 
-<figure class="slide">
-<button type="button" class="slide-open" data-caption="The pager material, with the scanline band driven by a scalar parameter.">
-<img src="{{ '/assets/projectstuff/EndOfAbyss/GlobalMap.png' | relative_url }}" alt="Pager material in the editor">
+<!-- New Weapon -->
+<figure class="slide"> 
+<button type="button" class="slide-open" data-caption="Popup for a new weapon. Other new item menus look similar.">
+<img src="{{ '/assets/projectstuff/EndOfAbyss/NewWeapon.png' | relative_url }}" alt="New Weapon Popup">
 </button>
 </figure>
 
-<figure class="slide">
-<button type="button" class="slide-open" data-video="{{ '/assets/projectstuff/EndOfAbyss/CRT-web.mp4' | relative_url }}" data-caption="CRT effect running in the map menu.">
-<video src="{{ '/assets/projectstuff/EndOfAbyss/CRT-web.mp4' | relative_url }}#t=0.1" muted playsinline preload="metadata"></video>
+<!-- World Map -->
+<figure class="slide"> 
+<button type="button" class="slide-open" data-caption="Area map. Detailed map with updating icons. Legend is toggled to visible.">
+<img src="{{ '/assets/projectstuff/EndOfAbyss/WorldMap.png' | relative_url }}" alt="World Map">
 </button>
 </figure>
 
-<figure class="slide">
-<button type="button" class="slide-open" data-caption="The pager material, with the scanline band driven by a scalar parameter.">
-<img src="{{ '/assets/projectstuff/EndOfAbyss/Logbook.png' | relative_url }}" alt="Pager material in the editor">
+<!-- Global Map -->
+<figure class="slide"> 
+<button type="button" class="slide-open" data-caption="Global map, shows an overview of all unlocked areas.">
+<img src="{{ '/assets/projectstuff/EndOfAbyss/GlobalMap.png' | relative_url }}" alt="Global Map">
 </button>
 </figure>
 
+<!-- Inventory Weapons -->
 <figure class="slide">
-<button type="button" class="slide-open" data-caption="The pager material, with the scanline band driven by a scalar parameter.">
-<img src="{{ '/assets/projectstuff/EndOfAbyss/OptionsMenu.png' | relative_url }}" alt="Pager material in the editor">
+<button type="button" class="slide-open" data-caption="Inventory menu, weapons tab. Shows all gathered weapons and relevant info.">
+<img src="{{ '/assets/projectstuff/EndOfAbyss/InventoryWeapons.png' | relative_url }}" alt="Inventory weapons">
 </button>
 </figure>
 
+<!-- Inventory SuitMod -->
 <figure class="slide">
-<button type="button" class="slide-open" data-caption="The pager material, with the scanline band driven by a scalar parameter.">
-<img src="{{ '/assets/projectstuff/EndOfAbyss/BandOutput.png' | relative_url }}" alt="Pager material in the editor">
+<button type="button" class="slide-open" data-caption="Inventory menu, suit mod tab. Displays found suit mods and allows for switching them in a restoration pod">
+<img src="{{ '/assets/projectstuff/EndOfAbyss/InventorySuitmod.png' | relative_url }}" alt="Inventory Suitmod">
 </button>
 </figure>
 
+<!-- Logbook -->
 <figure class="slide">
-<button type="button" class="slide-open" data-caption="The pager material, with the scanline band driven by a scalar parameter.">
-<img src="{{ '/assets/projectstuff/EndOfAbyss/EndOfAbyssLogo.png' | relative_url }}" alt="Pager material in the editor">
+<button type="button" class="slide-open" data-caption="Logbook menu. Shows information you have gathered mainly through scanning">
+<img src="{{ '/assets/projectstuff/EndOfAbyss/Logbook.png' | relative_url }}" alt="Logbook">
 </button>
 </figure>
+
+<!-- Workbench Weapons -->
+<figure class="slide">
+<button type="button" class="slide-open" data-caption="Workbench menu, weapon upgrading tab. Used for upgrading weapons with new features and better stats.">
+<img src="{{ '/assets/projectstuff/EndOfAbyss/WorkbenchWeapons.png' | relative_url }}" alt="Workbench Weapons">
+</button>
+</figure>
+
+<!-- Workbench Crafting -->
+<figure class="slide">
+<button type="button" class="slide-open" data-caption="Workbench, crafting tab. Allows the player to craft and scrap ammunition and consumables.">
+<img src="{{ '/assets/projectstuff/EndOfAbyss/WorkbenchCrafting.png' | relative_url }}" alt="Workbench Crafting">
+</button>
+</figure>
+
+<!-- Options Menu -->
+<figure class="slide">
+<button type="button" class="slide-open" data-caption="The pager material, with the scanline band driven by a scalar parameter.">
+<img src="{{ '/assets/projectstuff/EndOfAbyss/OptionsMenu.png' | relative_url }}" alt="Options Menu">
+</button>
+</figure>
+
+
 
 
 <!-- <figure class="slide">
 <button type="button" class="slide-open" data-youtube="VIDEO_ID" data-caption="Reveal trailer.">
 <img src="{{ '/assets/projects/trailer-thumb.png' | relative_url }}" alt="Reveal trailer">
+</button>
+</figure> -->
+
+<!-- <figure class="slide">
+<button type="button" class="slide-open" data-video="{{ '/assets/projectstuff/EndOfAbyss/CRT-web.mp4' | relative_url }}" data-caption="CRT effect running in the map menu.">
+<video src="{{ '/assets/projectstuff/EndOfAbyss/CRT-web.mp4' | relative_url }}#t=0.1" muted playsinline preload="metadata"></video>
 </button>
 </figure> -->
 

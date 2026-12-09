@@ -232,7 +232,6 @@ details>.bracket {
   margin-top: 1rem;
 }
 
-
 }
 
 @media (hover: hover) {
@@ -337,3 +336,32 @@ main {
     inset: -4px;                 // same slide-out as the summary
   }
 }
+
+.carousel {
+
+  .slide-open {
+    border: none;
+
+    --color: var(--primary);
+    --width: 2px;
+    --length: 14px;
+
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 2px 2px;
+
+    background:
+    linear-gradient(var(--color), var(--color)) top left / 100% var(--width) no-repeat, // top line
+    linear-gradient(var(--color), var(--color)) bottom left / 100% var(--width) no-repeat, // bottom line
+    linear-gradient(var(--color), var(--color)) top left / var(--width) var(--length) no-repeat, // ticks
+    linear-gradient(var(--color), var(--color)) top right / var(--width) var(--length) no-repeat,
+    linear-gradient(var(--color), var(--color)) bottom left / var(--width) var(--length) no-repeat,
+    linear-gradient(var(--color), var(--color)) bottom right / var(--width) var(--length) no-repeat;
+    
+    &:hover, &:focus-visible { --color: var(--accent)}
+    //background-color: var(--accent, var(--secondary));
+  }
+
+}
+
+
