@@ -214,8 +214,13 @@ details {
 
 .project-content {
 
-      margin: 2rem auto 2rem;  
+    margin: 2rem auto 2rem; 
 
+    &::after {
+    content: "";
+    display: block;
+    clear: both;
+    }
 }
 
 .staticFX {

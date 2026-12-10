@@ -37,7 +37,7 @@ My responsibilities during the project has mainly been implementing the UI and w
 
 # UI Carousel
 
-A Selection of the UI I have worked on. **Click on a slide to see in full.**
+A selection of the UI I have worked on. **Click on a slide to see in full.**
 
 <div class="carousel">
 <div class="carousel-track">
@@ -775,14 +775,34 @@ void SCEdUtils::ConvertSelectionToStaticMesh()
 <br/>
 
 # Platform certification and compliance
----
+
+Since we released on both Xbox and Playstation aside from PC, we had to make sure to live up to their list of requirements.
+
+## Localization
+
+Since End of Abyss is supports several different languages 
 
 <br/>
+
+## Achievements
+
+<figure class="float-right twentyWidth">
+    <img  preload="metadata" src="/assets/projectstuff/EndOfAbyss/AchievementIcon.png">
+    <figcaption> Achievement Icon </figcaption>
+</figure>
+
+All platforms, including Epic Games Store, requires achievements to be implemented and unlockable. On this I contributed to the **implementation of the core achievement logic** using Unreal's OnlineSubsystem with C++, as well as setting up necessary features to **work with the platform specific APIs**. I also implemented some of the logic to trigger the unlocks for the achievements in-game.
+
+On the platforms backends I helped adding the required data, such as IDs, names and descriptions. I also made achievement icons following the platforms rules using Affinity Designer. 
+
+<br/>
+
+<!-- ## Loading Screen -->
+
+
 
 <!-- # Suit Mods
 ---
 <br/> -->
-
-
 
 <script src="{{ '/assets/javascript/staticFX.js' | relative_url }}" defer></script>
