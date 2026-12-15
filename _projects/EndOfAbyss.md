@@ -780,7 +780,7 @@ Since we released on both Xbox and Playstation aside from PC, we had to make sur
 
 ## Localization
 
-Since End of Abyss is supports several different languages 
+Since End of Abyss supports several different languages the platforms requires that the locales we say that we support are properly implemented. This includes using correct platform terminology, no unlocalized texts visible and that all needed characters are supported in the font. Large parts of this I had a hand in, including the pipeline for importing/exporting the localization, setting up fonts and fixing up issues that QA has reported.
 
 <br/>
 
