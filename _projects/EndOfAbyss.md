@@ -14,7 +14,7 @@ platform: PC, PS5 & Xbox Series X|S
 role: Programming & UI
 engine: Unreal Engine 5.3 - 5.7
 languages: C++, Blueprints
-duration: From nov 2023 to current
+duration: November 2023 to present
 link: https://store.playstation.com/sv-se/product/HP1597-PPSA25717_00-ENDOFABYSS000000
 link_text: To Store Page
 
@@ -23,11 +23,11 @@ link_text: To Store Page
 # Overview
 {: .no_toc }
 
-**End of Abyss** is a twin-stick shooter metroidvania, with a sci-fi horror theme to it. It was released on **October 1th 2026**.
+**End of Abyss** is a twin-stick shooter Metroidvania with a sci-fi horror theme. It was released on **October 1, 2026**.
 
-I joined the project as an intern in November 2023 when the game was still in pre-alpha. During my time at the company, both as intern and employee, I have gotten to work with an incredible small team all the way to release and beyond.
+I joined the project as an intern in November 2023, when the game was still in pre-alpha. During my time at the company, both as an intern and as an employee, I have worked with an incredible, small team at **Section 9 Interactive** all the way to release and further updates.
 
-My responsibilities during the project has mainly been implementing the UI and working on systems that the UI depends upon, such as the scanning/map icon system. But as one of the 2-3 programmers we have been on this project I have also had to work on quite a few different things. So bear with me and the heap of text when I go through some of the highlights of 3+ years of work.
+My responsibilities during the project have mainly been implementing the UI and working on systems that the UI depends on, such as the scanning and map icon system. As one of the only programmers on this project I have also worked on quite a variety of different things. In the sections below I show some select things from 3+ years in this project.
 
 **Continue to read below for a deeper dive!**
 
@@ -37,14 +37,14 @@ My responsibilities during the project has mainly been implementing the UI and w
 
 # UI Carousel
 
-A selection of the UI I have worked on. **Click on a slide to see in full.**
+A selection of the user interfaces I have worked on. **Click on the center slide to view it in full.**
 
 <div class="carousel">
 <div class="carousel-track">
 
 <!-- New Weapon -->
 <figure class="slide"> 
-<button type="button" class="slide-open" data-caption="Popup for a new weapon. Other new item menus look similar.">
+<button type="button" class="slide-open" data-caption="Pop-up for a new weapon. Other new item menus look similar.">
 <img src="{{ '/assets/projectstuff/EndOfAbyss/NewWeapon.png' | relative_url }}" alt="New Weapon Popup">
 </button>
 </figure>
@@ -72,14 +72,14 @@ A selection of the UI I have worked on. **Click on a slide to see in full.**
 
 <!-- Inventory SuitMod -->
 <figure class="slide">
-<button type="button" class="slide-open" data-caption="Inventory menu, suit mod tab. Displays found suit mods and allows for switching them in a restoration pod">
+<button type="button" class="slide-open" data-caption="Inventory menu, suit mod tab. Displays found suit mods and allows for switching them in a restoration pod.">
 <img src="{{ '/assets/projectstuff/EndOfAbyss/InventorySuitmod.png' | relative_url }}" alt="Inventory Suitmod">
 </button>
 </figure>
 
 <!-- Logbook -->
 <figure class="slide">
-<button type="button" class="slide-open" data-caption="Logbook menu. Shows information you have gathered mainly through scanning">
+<button type="button" class="slide-open" data-caption="Logbook menu. Shows information you have gathered mainly through scanning.">
 <img src="{{ '/assets/projectstuff/EndOfAbyss/Logbook.png' | relative_url }}" alt="Logbook">
 </button>
 </figure>
@@ -100,7 +100,7 @@ A selection of the UI I have worked on. **Click on a slide to see in full.**
 
 <!-- Options Menu -->
 <figure class="slide">
-<button type="button" class="slide-open" data-caption="The pager material, with the scanline band driven by a scalar parameter.">
+<button type="button" class="slide-open" data-caption="Options menu. Showing visuals of one of the game category.">
 <img src="{{ '/assets/projectstuff/EndOfAbyss/OptionsMenu.png' | relative_url }}" alt="Options Menu">
 </button>
 </figure>
@@ -138,18 +138,20 @@ A selection of the UI I have worked on. **Click on a slide to see in full.**
   <figcaption>CRT effect in the map menu. [click to see in full]</figcaption>
 </figure>
 
-One of my favourite things to work on is UI materials and in this project I have gotten the chance to improve my material-making skills quite a lot. Materials have been quite a central part in bringing our concepts to life. Everything from simple radial progression bars to the main CRT-like overlay has helped in giving the games UI the feeling we were striving for.
+One of my favorite things to work on is UI materials, and in this project I had the chance to improve my material-making skills a lot. Materials have been a central part of bringing our concepts to life. Everything from simple radial progression bars to the main CRT-like overlay has helped in giving the game's UI the feeling we were striving for.
+
+As a quick example the so called CRT material is a **retainer box material** made to give an old screen feel to our in-game UI. It was created by combining a few different methods. The first step was to blur the entire image and then combine it back with the normal image to create a glow/bleed effect. Blurs can be expensive in materials so I had to optimize down the passes. Next was some noised scan lines and distortion to create the finished result.
 
 <br/>
 
 <details markdown="1">
-<summary>A deep-dive into the pager material</summary>
+<summary>A deep dive into the pager material</summary>
 
 <video class="bracket" muted loop playsinline autoplay preload="metadata">
   <source src="/assets/projectstuff/EndOfAbyss/Pager-web.mp4" type="video/mp4">
 </video>
 
-The pager material was an interesting challenge since it was made near the end of the project with a lot of **time constraints**. It also needed me to **sync it to the audio** that is being played when the NPCs are calling, something I hadn't done before.
+The pager material was an interesting challenge because it was made near the end of the project under **time constraints**. It also had to be **synced to the audio** that is being played when the NPCs are calling, something I hadn't done before.
 
 <br/>
 
@@ -158,35 +160,35 @@ The pager material was an interesting challenge since it was made near the end o
 
 <figure class="float-right">
     <a href="/assets/projectstuff/EndOfAbyss/AudioVisualiserSetup2.png" target="_blank" rel="noopener noreferrer">
-        <img class="bracket" preload="metadata" src="/assets/projectstuff/EndOfAbyss/AudioVisualiserSetup2.png">
+        <img class="bracket" src="/assets/projectstuff/EndOfAbyss/AudioVisualiserSetup2.png">
     </a>
-    <figcaption> Blueprint setup</figcaption>
+    <figcaption> Blueprint setup </figcaption>
 </figure>
 
 <figure class="float-right">
     <a href="/assets/projectstuff/EndOfAbyss/BandSetup.png" target="_blank" rel="noopener noreferrer">
-        <img class="bracket" preload="metadata" src="/assets/projectstuff/EndOfAbyss/BandSetup.png">
+        <img class="bracket" src="/assets/projectstuff/EndOfAbyss/BandSetup.png">
      </a>
-    <figcaption> Band 1 in material </figcaption>
+    <figcaption> Band 1 in the material </figcaption>
 </figure>
 
 <figure class="float-right">
-    <img class="bracket" preload="metadata" src="/assets/projectstuff/EndOfAbyss/BandOutput.png">
+    <img class="bracket" src="/assets/projectstuff/EndOfAbyss/BandOutput.png">
   <figcaption> Band 1's output / All band outputs </figcaption>
 </figure>
 
 
-To start of we of course had to tie it to the actual played audio, this I got help with from our audio guy, Lilja. So whilst he fixed the setup with the submixes and audio-related things I made sure to connect it to the material.
+To start off we had to tie the material to the actual played audio. To solve this I got help from our audio designer. So while he set up the sub-mixes and audio-related things I made sure to connect it to the material.
 
-The next thing was to tie the respective frequency values to their "band"/column, but something I realized quite quickly is that it didn't look quite right with just 12 proper bands. So my solution was to insert an extra column with a lerped fake value in between each actual value creating the illusion of reading more frequencies than we are.
+The next thing was to tie the respective frequency values to their "band"/column. However, having just 12 bands didn't quite give the look we were striving for. My solution was to insert an extra column with a lerped fake value in between each actual value creating the illusion of reading more frequencies than we are.
 
-There is also a sine wave offset that is based on the overall amplitude of the entire audio, this gives more movement and life to the material.
+There is also a sine wave offset that is based on the overall amplitude of the audio, which gives more movement and life to the material.
 
-The band setup you see in the pic is just for "Band 1" and has been copy-pasted for the other 12 frequency reads. I am not super happy with this setup and would've hoped it could've been more automated. Due to the time constraints this was the solution I ended up with since I felt like I couldn't spend time researching a better way of setting up the multiple bands.
+The band setup you see in the image is just for "Band 1" and has been copy-pasted for the other 11 frequency reads. I am not super happy with this setup and would've liked it to be more automated. Due to the time constraints this was the solution I ended up with since I couldn't spare time researching a better way of setting up the multiple bands.
 
-The bands are then maxed together to create the full output.
+The bands are then combined with Max nodes to create the full output.
 
-**At this point we have a fully functioning audio visualiser, but it isn't very appealing to look at**
+**Now we have a fully functioning audio visualizer, but it isn't very appealing to look at**
 
 <br/>
 
@@ -194,39 +196,39 @@ The bands are then maxed together to create the full output.
 {: .no_toc }
 
 <figure class="float-right">
-    <img class="bracket" preload="metadata" src="/assets/projectstuff/EndOfAbyss/DottedPattern.png">
-  <figcaption> Dotted Pattern / Smooth-step effect </figcaption>
+    <img class="bracket" src="/assets/projectstuff/EndOfAbyss/DottedPattern.png">
+  <figcaption> Dotted Pattern / SmoothStep effect </figcaption>
 </figure>
 
 
 
-At this point it is time to **spruce up** the material. I was working after a reference video, unfortunately I don't have the reference available.
+At this point it is time to **spruce up** the material. I was working from a reference video. Unfortunately, I no longer have said reference.
 
-The first order of buisness was to create a sort of dithered/cell-like effect. This was achived by creating rows and columns that was later multiplied together to create a dotted pattern.
+The first order of business was to create a dithered/cell-like effect. This was achieved by multiplying together the rows and columns and then taking the length from this. By doing this one ends up with a dotted pattern.
 
-When combining this pattern with the previous output from all the frequency bands in a smooth-step node it creates a tapered pattern.
+When combining this pattern with the previous output from all the frequency bands in a SmoothStep node, it creates a tapered pattern.
 
 <figure class="float-right">
-    <img class="bracket" preload="metadata" src="/assets/projectstuff/EndOfAbyss/NoisePattern.png">
+    <img class="bracket" src="/assets/projectstuff/EndOfAbyss/NoisePattern.png">
   <figcaption> Noise Pattern / Combined with volume </figcaption>
 </figure>
 
 <figure class="float-right">
-    <img class="bracket" preload="metadata" src="/assets/projectstuff/EndOfAbyss/FinalResult.png">
-  <figcaption> FinalOutput </figcaption>
+    <img class="bracket" src="/assets/projectstuff/EndOfAbyss/FinalResult.png">
+  <figcaption> Final output </figcaption>
 </figure>
 
 
-This already looks good, but the reference video had a bit more noise and randomness in it. So to achieve that I used the dotted pattern from before but instead combined it with a randomly genereated noise. The noise was created with half the amount of rows to create a broken effect on some of the dots. Combining this with the amplitude and frequency bands make the noise show up more when the volume is stronger.
+This already looks good, but the reference video had a bit more noise and randomness in it. So to achieve that I used the dotted pattern from before but instead combined it with a randomly generated noise. The noise was made with half the amount of rows to create a broken effect on some of the dots. Combining this with the amplitude and frequency bands make the noise show up more when the volume is louder.
 
 The frequency values are then added back in to create the final result.
 
 
 <figure>
     <a href="/assets/projectstuff/EndOfAbyss/FinalOutput2.png" target="_blank" rel="noopener noreferrer">
-        <img class="bracket" preload="metadata" src="/assets/projectstuff/EndOfAbyss/FinalOutput2.png">
+        <img class="bracket" src="/assets/projectstuff/EndOfAbyss/FinalOutput2.png">
     </a>
-    <figcaption> Final combination of everything in graph </figcaption>
+    <figcaption> Final combination of everything in the graph </figcaption>
 </figure>
 
 
@@ -237,19 +239,19 @@ The frequency values are then added back in to create the final result.
 
 <br/>
 
-# Custom slate widgets
+# Custom Slate Widgets
 
-## Controller hint
+## Controller Hint
 
 <figure class="float-right twentyWidth">
-    <img class="bracket" preload="metadata" src="/assets/projectstuff/EndOfAbyss/TEX_Gamepad_Buttons_Xbox.png">
+    <img class="bracket" src="/assets/projectstuff/EndOfAbyss/TEX_Gamepad_Buttons_Xbox.png">
   <figcaption> Xbox Texture Atlas </figcaption>
 </figure>
 
-One of the more important widgets I had to create trough slate is our controller/input hint widgets. This widget take a **UInputAction** and uses a **texture atlas** to display the corresponding button. It also needed to be able to update in runtime depending on which controller is being in use or if the player is playing on keyboard and mouse.
+One of the more important widgets I had to create trough Slate is our controller/input hint widgets. This widget takes a **UInputAction** and uses a **texture atlas** to display the corresponding button. It also needed to be able to update in runtime depending on which controller is being in use or if the player is playing on keyboard and mouse.
 
 
-The first step in this process was to get the **FKey** currently associated with the UInputAction. Since we allow for rebinding keys in this game we have to extract the FKey from the **UEnhancedInputLocalPlayerSubsystem**.
+The first step in this process was to get the **FKey** currently associated with the UInputAction. Since we allow for rebinding keys in this game, we have to extract the FKey from the **UEnhancedInputLocalPlayerSubsystem**.
 
 <details markdown="1">
 <summary> Code for getting the FKey </summary>
@@ -302,12 +304,12 @@ FKey USCUIManager::GetFKeyFromActionName(FName ActionName)
 
 <figure class="float-right twentyWidth">
     <a href="/assets/projectstuff/EndOfAbyss/AtlasMappings.png" target="_blank" rel="noopener noreferrer">
-        <img class="bracket" preload="metadata" src="/assets/projectstuff/EndOfAbyss/AtlasMappings.png">
+        <img class="bracket" src="/assets/projectstuff/EndOfAbyss/AtlasMappings.png">
     </a>
   <figcaption> UI Manager TMap </figcaption>
 </figure>
 
-The next step is to get the current input devices atlas, this is done with a simle **TMap<EInputDevice, FInputAtlas> InputAtlases;**. The next step is to get the UV to display just one key. This is once again done with a TMap that looks for the key and gives back the placement of the icon. With some math this is then made in to the correct UV.
+The next step is to get the current input device's atlas, this is done with a simple **TMap<EInputDevice, FInputAtlas> InputAtlases;**. The next step is to get the UV to display just one key. This is once again done with a TMap that looks for the key and gives back the placement of the icon. With some math this is then made in to the correct UV.
 
 The interesting exception on the buttons are the default alphanumeric key prompts. For this we have an empty key symbol, it then gets a UTextBlock added to it to contain the relevant display string.
 
@@ -375,7 +377,7 @@ TSharedRef<SWidget> USCInputDisplay::RebuildWidget()
 
 			if (!key.GetFName().IsNone())
 			{
-				// Gets the uv associated with the key and if the key need any args 
+				// Gets the uv associated with the key and if the key needs any args 
 				// for example if the key is the "A" keyboard button this will return an A.
 				FBox2D uv;			
 				if (uiManager->GetGamepadButtonsUVByKey(key, uv, keyArgs))
@@ -397,8 +399,8 @@ TSharedRef<SWidget> USCInputDisplay::RebuildWidget()
 	// Build the actual widget
 	MyInputDisplay = SNew(SSCInputDisplay)
 		.Brush(inSlateBrush)
-		.Height(Size.X)
-		.Width(Size.Y)
+		.Width(Size.X)
+		.Height(Size.Y)
 		.Stretch(Stretch)
 		.KeyArgs(keyArgs)
 		.KeyFont(keyFont);
@@ -414,9 +416,9 @@ TSharedRef<SWidget> USCInputDisplay::RebuildWidget()
 
 <br/>
 
-## Controller hint for multiple UInputActions
+## Controller Hint For Multiple UInputActions
 
-An upside to creating the controller hints with slate is that I could reuse the code and slate from the single input display for other diffrent UWidgets. One of those is the USCMultipleInputDisplay widget. It does very similar things as the single version but instead takes an array of UInputActions, this is useful if one for example wants to show directional inputs.
+An upside to creating the controller hints with slate is that I could reuse the code and slate from the single input display for other UWidgets. One of those is the USCMultipleInputDisplay widget. It does very similar things as the single version but instead takes an array of UInputActions, this is useful if one for example wants to show directional inputs.
 
 <details markdown="1">
 <summary> SSCMultipleInputDisplay Slate Construct code </summary>
@@ -482,12 +484,12 @@ void SSCMultipleInputDisplay::Construct(const FArguments& InArgs)
 
 <figure class="float-right">
     <a href="/assets/projectstuff/EndOfAbyss/InlineActionHint.png" target="_blank" rel="noopener noreferrer">
-        <img class="bracket" preload="metadata" src="/assets/projectstuff/EndOfAbyss/InlineActionHint.png">
+        <img class="bracket" src="/assets/projectstuff/EndOfAbyss/InlineActionHint.png">
     </a>
   <figcaption> Inline Action Hints </figcaption>
 </figure>
 
-The last thing the SSCInputDisplay slate widget is used for is the in-text button prompts. In a rich text block it looks for a button tag ex. **\<button id="IA_Player_Shoot">.** It also supports the multiple Input Actions by seperating the names with a comma.
+The last thing the SSCInputDisplay Slate widget is used for is the in-text button prompts. In a rich text block it looks for a button tag ex. **\<button id="IA_Player_Shoot">.** It also supports the multiple Input Actions by separating the names with a comma.
 
 <details markdown="1">
 <summary> FSCRichInlineButton Create Decorator Widget code </summary>
@@ -552,7 +554,7 @@ TSharedPtr<SWidget> FSCRichInlineButton::CreateDecoratorWidget(const FTextRunInf
 
 # Tools
 
-## Editor time character preview
+## Editor-time Character Preview
 
 <figure class="float-right">
     <a href="/assets/projectstuff/EndOfAbyss/PreviewCharDemo2-web.mp4" target="_blank" rel="noopener noreferrer">
@@ -563,11 +565,11 @@ TSharedPtr<SWidget> FSCRichInlineButton::CreateDecoratorWidget(const FTextRunInf
   <figcaption> Character preview in action </figcaption>
 </figure>
 
-A tool requested by our level designer to help with making level block outs. When holding down X a preview of our player character shows where the mouse is in the editor viewport. Helps with getting a sense of scale in the world.
+This tool was requested by our level designer to help with making level block-outs. When holding down X, a preview of our player character shows where the mouse is in the editor viewport. The preview helps with getting a sense of scale in the world.
 
 <br class="clear"><br/>
 
-Registers the key press by using a IInputProcessor
+The key press is registered by using an IInputProcessor in our editor module.
 
 ```cpp
 bool FSCEditorInputPreProcessor::HandleKeyDownEvent(FSlateApplication& SlateApp, const FKeyEvent& InKeyEvent)
@@ -645,7 +647,7 @@ void USCEdEngine::DisplayPlayerPreview()
 
 <br/>
 
-## Map Generation short cut
+## Map Generation Shortcut
 
 <figure class="float-right">
     <a href="/assets/projectstuff/EndOfAbyss/MapgenShortcut-web.mp4" target="_blank" rel="noopener noreferrer">
@@ -656,9 +658,9 @@ void USCEdEngine::DisplayPlayerPreview()
   <figcaption> Map generation short cut demo </figcaption>
 </figure>
 
-This one I made to ease my own workflow for map generation. We have meshes for our mapgen that are simplified versions of the flooring/rooms. These mapgen meshes are usually made up of other smaller meshes, but it is easier to work with if they are unified into one static mesh. Unreal already has a tool for merging static meshes, but merging them, putting them in the right folder and naming them something sensible takes a few seconds. Having to do it over 800 times makes this time stack up.
+I made this one to ease my own workflow for map generation. We have meshes for our map generation that are simplified versions of the flooring/rooms. These mapgen meshes are usually made up of smaller meshes, but they are easier to work with when unified into one static mesh. Unreal already has a tool for merging static meshes, but having to merge the meshes, putting them in the right folder and naming them something sensible takes a few seconds. Having to repeats this over 800 times makes time stack up.
 
-So I merged everything into the quick shortcut **Alt + Shift + C**. It merges the meshes and then names the mesh after the sublevel and puts it into a folder named after the PLVL.
+So I bundled everything into the quick shortcut **Alt + Shift + C**. It uses Unreal's own code to merge it into one mesh and then auto-fills the name and selects the correct folder.
 
 <details markdown="1">
 <summary> The Convert Selection code </summary>
@@ -667,75 +669,7 @@ So I merged everything into the quick shortcut **Alt + Shift + C**. It merges th
 
 void SCEdUtils::ConvertSelectionToStaticMesh()
 {
-	TArray<AActor*> selectedActors = SCEdUtils::GetSelectedActors();
-	TArray<UMeshComponent*> MeshComponents;
-	for (AActor* Actor : selectedActors)
-	{
-		// add all components from this actor
-		TInlineComponentArray<UMeshComponent*> ActorComponents(Actor);
-		for (UMeshComponent* ActorComponent : ActorComponents)
-		{
-			if (ActorComponent->IsA(USkinnedMeshComponent::StaticClass()) || ActorComponent->IsA(UStaticMeshComponent::StaticClass()))
-			{
-				MeshComponents.AddUnique(ActorComponent);
-			}
-		}
-
-		// add all attached actors
-		TArray<AActor*> AttachedActors;
-		Actor->GetAttachedActors(AttachedActors);
-		for (AActor* AttachedActor : AttachedActors)
-		{
-			TInlineComponentArray<UMeshComponent*> AttachedActorComponents(AttachedActor);
-			for (UMeshComponent* AttachedActorComponent : AttachedActorComponents)
-			{
-				if (AttachedActorComponent->IsA(USkinnedMeshComponent::StaticClass()) || AttachedActorComponent->IsA(UStaticMeshComponent::StaticClass()))
-				{
-					MeshComponents.AddUnique(AttachedActorComponent);
-				}
-			}
-		}
-	}
-
-	auto GetActorRootTransform = [](AActor* InActor)
-		{
-			FTransform RootTransform(FTransform::Identity);
-			if (ACharacter* Character = Cast<ACharacter>(InActor))
-			{
-				RootTransform = Character->GetTransform();
-				RootTransform.SetLocation(RootTransform.GetLocation() - FVector(0.0f, 0.0f, Character->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()));
-			}
-			else
-			{
-				// otherwise just use the actor's origin
-				RootTransform = InActor->GetTransform();
-			}
-
-			return RootTransform;
-		};
-
-	// now pick a root transform
-	FTransform RootTransform(FTransform::Identity);
-	if (selectedActors.Num() == 1)
-	{
-		RootTransform = GetActorRootTransform(selectedActors[0]);
-	}
-	else
-	{
-		// multiple actors use the average of their origins, with Z being the min of all origins. Rotation is identity for simplicity
-		FVector Location(FVector::ZeroVector);
-		double MinZ = DBL_MAX;
-		for (AActor* Actor : selectedActors)
-		{
-			FTransform ActorTransform(GetActorRootTransform(Actor));
-			Location += ActorTransform.GetLocation();
-			MinZ = FMath::Min(ActorTransform.GetLocation().Z, MinZ);
-		}
-		Location /= (float)selectedActors.Num();
-		Location.Z = MinZ;
-
-		RootTransform.SetLocation(Location);
-	}
+	... // Unreal's convert to static mesh code.
 
 	// Get sublevel actor is in
 	FString LevelName = selectedActors[0]->GetLevel()->GetOuter()->GetName();
@@ -774,26 +708,26 @@ void SCEdUtils::ConvertSelectionToStaticMesh()
 
 <br/>
 
-# Platform certification and compliance
+# Platform Compliance
 
-Since we released on both Xbox and Playstation aside from PC, we had to make sure to live up to their list of requirements.
+Since we released on both Xbox and PlayStation aside from PC, we had to make sure to live up to their list of requirements.
 
 ## Localization
 
-Since End of Abyss supports several different languages the platforms requires that the locales we say that we support are properly implemented. This includes using correct platform terminology, no unlocalized texts visible and that all needed characters are supported in the font. Large parts of this I had a hand in, including the pipeline for importing/exporting the localization, setting up fonts and fixing up issues that QA has reported.
+Since End of Abyss supports several languages, the platforms requires that the locales we say that we support are properly implemented. This includes using correct platform terminology, no unlocalized text visible and that all needed characters are supported in the font. Large parts of this I had a hand in, including the pipeline for importing/exporting the localization, setting up fonts and fixing up issues reported by QA.
 
 <br/>
 
 ## Achievements
 
 <figure class="float-right twentyWidth">
-    <img  preload="metadata" src="/assets/projectstuff/EndOfAbyss/AchievementIcon.png">
+    <img src="/assets/projectstuff/EndOfAbyss/AchievementIcon.png">
     <figcaption> Achievement Icon </figcaption>
 </figure>
 
-All platforms, including Epic Games Store, requires achievements to be implemented and unlockable. On this I contributed to the **implementation of the core achievement logic** using Unreal's OnlineSubsystem with C++, as well as setting up necessary features to **work with the platform specific APIs**. I also implemented some of the logic to trigger the unlocks for the achievements in-game.
+All platforms, including the Epic Games Store, require achievements to be implemented and unlockable. On this I contributed to the **implementation of the core achievement logic** using Unreal's OnlineSubsystem with C++, as well as setting up necessary features to **work with the platform specific APIs**. I also implemented some of the logic to trigger the unlocks for the achievements in-game.
 
-On the platforms backends I helped adding the required data, such as IDs, names and descriptions. I also made achievement icons following the platforms rules using Affinity Designer. 
+On each platform's backend I helped add the required data, such as IDs, names and descriptions. I also made achievement icons following the platform's rules using Affinity Designer. 
 
 <br/>
 
